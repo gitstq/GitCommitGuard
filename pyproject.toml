@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gitcommitguard"
+version = "1.0.0"
+description = "Intelligent Git Commit Quality Guardian - 智能Git提交规范检查与代码质量门禁工具"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "GitCommitGuard Team", email = "gitcommitguard@example.com"}
+]
+keywords = ["git", "commit", "conventional-commits", "lint", "quality", "assurance", "cli"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Version Control :: Git",
+    "Topic :: Utilities",
+]
+requires-python = ">=3.8"
+
+[project.scripts]
+gitcommitguard = "gitcommitguard:main"
+gcg = "gitcommitguard:main"
+
+[project.urls]
+Homepage = "https://github.com/gitstq/GitCommitGuard"
+Repository = "https://github.com/gitstq/GitCommitGuard"
+Issues = "https://github.com/gitstq/GitCommitGuard/issues"
+
+[tool.gitcommitguard]
+[tool.gitcommitguard.general]
+strict_mode = false
+max_subject_length = 72
+max_body_line_length = 100
+require_scope = false
+require_body = false
+require_footer = false
+
+[tool.gitcommitguard.types]
+allowed_types = ["feat", "fix", "docs", "style", "refactor", "perf", "test", "chore", "ci", "build", "revert"]
+
+[tool.gitcommitguard.rules]
+subject_min_length = 10
+subject_max_length = 72
+check_trailing_period = true
+
+[tool.gitcommitguard.quality]
+max_files_per_commit = 50
+max_changes_per_commit = 1000
+warn_large_commits = true
+check_merge_conflicts = true
+check_debug_statements = true
